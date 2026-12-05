@@ -144,6 +144,7 @@ def share(file_id):
     )
 
 @app.route("/shared/<token>", methods=["GET", "POST"])
+
 def shared(token):
 
     result = supabase.table("files")\
@@ -152,7 +153,7 @@ def shared(token):
         .execute()
 
     if not result.data:
-        return "Invalid Share Link"
+        return "Invalid Share Link", 404
 
     file = result.data[0]
 
@@ -161,8 +162,8 @@ def shared(token):
     if expiry.tzinfo is None:
         expiry = expiry.replace(tzinfo=timezone.utc)
 
-if datetime.now(timezone.utc) > expiry:
-        return "Share Link Expired"
+    if datetime.now(timezone.utc) > expiry:
+        return "Share Link Expired", 410
 
     if request.method == "POST":
 
