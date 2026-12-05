@@ -158,7 +158,10 @@ def shared(token):
 
     expiry = datetime.fromisoformat(file["share_expiry"])
 
-    if datetime.now(timezone.utc) > expiry:
+    if expiry.tzinfo is None:
+    expiry = expiry.replace(tzinfo=timezone.utc)
+
+if datetime.now(timezone.utc) > expiry:
         return "Share Link Expired"
 
     if request.method == "POST":
