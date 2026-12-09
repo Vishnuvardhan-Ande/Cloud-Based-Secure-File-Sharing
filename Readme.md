@@ -29,7 +29,6 @@ The project is built using Flask and deployed on Render, demonstrating cloud com
 
 * HTML
 * CSS
-* Jinja2 Templates
 
 ### Backend
 
